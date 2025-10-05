@@ -1,0 +1,55 @@
+@startuml
+
+class DispositivoElectronico {
+  -modelo : String
+  -fabricante : String
+  -consumoEnergia : double
+  -encendido : boolean
+  +DispositivoElectronico(modelo:String, fabricante:String, consumoEnergia:double, unidadMedida:String, encendido:boolean)
+  +encender() : void
+  +apagar() : void
+  +obtenerEstado() : String
+  +toString() : String
+}
+
+abstract class Sensor {
+  -unidadMedida : String
+  -estaCalibrado : boolean
+  +Sensor(modelo:String, fabricante:String, consumoEnergia:double, unidadMedida:String, encendido:boolean)
+  +calibrar() : void
+  +leerValor() : double
+  +toString() : String
+}
+
+class SensorAceleracion {
+  -valorEjeX : double
+  -valorEjeY : double
+  -valorEjeZ : double
+  +SensorAceleracion(modelo:String, fabricante:String, consumoEnergia:double, unidadMedida:String, encendido:boolean)
+  +leerValor() : double
+}
+
+class SensorPresion {
+  -valorActual : double
+  +SensorPresion(modelo:String, fabricante:String, consumoEnergia:double, unidadMedida:String, encendido:boolean)
+  +leerValor() : double
+}
+
+class SensorTemperatura {
+  -valorActual : double
+  +SensorTemperatura(modelo:String, fabricante:String, consumoEnergia:double, unidadMedida:String, encendido:boolean)
+  +leerValor() : double
+}
+
+class SistemaMonitoreo {
+  +main(args:String[]) : void
+}
+
+' Relaciones
+DispositivoElectronico <|-- Sensor
+Sensor <|-- SensorAceleracion
+Sensor <|-- SensorPresion
+Sensor <|-- SensorTemperatura
+SistemaMonitoreo --> Sensor
+
+@enduml
